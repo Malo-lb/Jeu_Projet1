@@ -1,5 +1,9 @@
 import fltk
 
+#--Couleurs--------------------
+COULEURS = ["red", "blue", "green", "yellow", "orange", "purple", "pink", "brown", "cyan", "magenta", "lime", "white", "silver"]
+#------------------------------
+
 #--Constantes------------------
 LARG = 900 #Largeur de la fenêtre
 HAUT = 700 #Hauteur de la fenêtre
@@ -9,22 +13,24 @@ X_OFFSET = 70 # décallage gauche - min 30 pour afficher les références
 Y_OFFSET = 50 # décallage droite - min 30
 #------------------------------
 
+#--Images----------------------
+CHAT = "images/chat.png"
+SOURIS = "images/souris.png"
+#------------------------------
+
+
+def show_image(image_path, x, y, taille):
+    fltk.image(x, y, image_path, taille, taille, ancrage='nw')
 
 def show_grid(nb_cel, taille_cel, x_offset, y_offset):
-    x, y = 10, 10 #position du coin
-    for i in range(nb_cel + 1) :
-        #----Affichage des lignes
-        fltk.ligne(x_offset + i*taille_cel, y_offset, x_offset + i*taille_cel, y_offset + nb_cel*taille_cel, couleur = 'black')
-        fltk.ligne(x_offset, y_offset + i*taille_cel, x_offset + nb_cel*taille_cel, y_offset + i*taille_cel, couleur = 'black')
+    for i in range(nb_cel):
+        for k in range(nb_cel):
+            fltk.rectangle(x_offset + k*taille_cel, y_offset + i*taille_cel, x_offset + (k+1)*taille_cel, y_offset + (i+1)*taille_cel, couleur="black", remplissage="silver", epaisseur=2)
 
-def show_card(nb_couleur, taille_cel, x_offset, y_offset, largeur, hauteur):
-    x, y = 10, 10 #position du coin
-    for i in range(nb_couleur + 1) :
-        #----Affichage des lignes
-        fltk.ligne(largeur - (3*taille_cel + x_offset), y_offset + i*taille_cel, largeur - x_offset, y_offset + i*taille_cel, couleur = 'black')
-        if i < 4 :
-            fltk.ligne(largeur - x_offset - i*taille_cel, y_offset, largeur - x_offset - i*taille_cel, y_offset + nb_couleur*taille_cel, couleur = 'black')
-        
+def show_card(nb_couleur, taille_cel, x_offset, y_offset, largeur):
+    for i in range(nb_couleur) :
+        for k in range(3):
+            fltk.rectangle(largeur - ((k+1)*taille_cel + x_offset), y_offset + i*taille_cel, largeur - (k*taille_cel + x_offset), y_offset + (i+1)*taille_cel, couleur="black", remplissage=COULEURS[i], epaisseur=2)
 
 def background(LARG, HAUT, couleur):
     fltk.rectangle(0, 0, LARG, HAUT, couleur, couleur)
