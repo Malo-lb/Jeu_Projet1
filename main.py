@@ -8,10 +8,12 @@ if __name__ == "__main__":
     fltk.cree_fenetre(LARG, HAUT)
     #fltk.repere(50) # Affichage d'un repère
 
-    background(LARG, HAUT, "gray")
-    show_grid(TAILLE, TAILLE_CEL, X_OFFSET, Y_OFFSET)
-    show_card(TAILLE, TAILLE_CEL, X_OFFSET, Y_OFFSET, LARG)
-    
+    background("gray")
+    show_grid()
+    show_card()
+    show_card_images()
+
+    show_card_grid("red", 2, 5, "CHAT")
     
     while True:
         ev = fltk.attend_ev()

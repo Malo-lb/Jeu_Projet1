@@ -18,19 +18,36 @@ CHAT = "images/chat.png"
 SOURIS = "images/souris.png"
 #------------------------------
 
+def case_to_pixel(i, j):
+    x = X_OFFSET + j * TAILLE_CEL
+    y = Y_OFFSET + i * TAILLE_CEL
+    return (x, y)
 
-def show_image(image_path, x, y, taille):
-    fltk.image(x, y, image_path, taille, taille, ancrage='nw')
+def show_image(image_path, x, y):
+    fltk.image(x, y, image_path, TAILLE_CEL, TAILLE_CEL, ancrage='nw')
 
-def show_grid(nb_cel, taille_cel, x_offset, y_offset):
-    for i in range(nb_cel):
-        for k in range(nb_cel):
-            fltk.rectangle(x_offset + k*taille_cel, y_offset + i*taille_cel, x_offset + (k+1)*taille_cel, y_offset + (i+1)*taille_cel, couleur="black", remplissage="silver", epaisseur=2)
+def show_grid():
+    for i in range(TAILLE):
+        for k in range(TAILLE):
+            fltk.rectangle(X_OFFSET + k*TAILLE_CEL, Y_OFFSET + i*TAILLE_CEL, X_OFFSET + (k+1)*TAILLE_CEL, Y_OFFSET + (i+1)*TAILLE_CEL, couleur="black", remplissage="silver", epaisseur=2)
 
-def show_card(nb_couleur, taille_cel, x_offset, y_offset, largeur):
-    for i in range(nb_couleur) :
+def show_card():
+    for i in range(TAILLE):
         for k in range(3):
-            fltk.rectangle(largeur - ((k+1)*taille_cel + x_offset), y_offset + i*taille_cel, largeur - (k*taille_cel + x_offset), y_offset + (i+1)*taille_cel, couleur="black", remplissage=COULEURS[i], epaisseur=2)
+            fltk.rectangle(LARG - ((k+1)*TAILLE_CEL + X_OFFSET), Y_OFFSET + i*TAILLE_CEL, LARG - (k*TAILLE_CEL + X_OFFSET), Y_OFFSET + (i+1)*TAILLE_CEL, couleur="black", remplissage=COULEURS[i], epaisseur=2)
 
-def background(LARG, HAUT, couleur):
+def show_card_images():
+    for i in range(TAILLE):
+                show_image(CHAT, LARG - (2*TAILLE_CEL + X_OFFSET), Y_OFFSET + i*TAILLE_CEL)
+                show_image(SOURIS, LARG - (TAILLE_CEL + X_OFFSET), Y_OFFSET + i*TAILLE_CEL)
+
+def show_card_grid(couleur, i, j, carte=""):
+    x, y = case_to_pixel(i, j)
+    fltk.rectangle(x, y, x + TAILLE_CEL, y + TAILLE_CEL, couleur="black", remplissage=couleur, epaisseur=2)
+    if carte == "CHAT":
+        show_image(CHAT, x, y)
+    elif carte == "SOURIS":
+        show_image(SOURIS, x, y)
+
+def background(couleur):
     fltk.rectangle(0, 0, LARG, HAUT, couleur, couleur)
