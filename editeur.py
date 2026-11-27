@@ -7,13 +7,14 @@ TYPES_PILE = ["SOURIS", "CHAT", ""]
 
 def nouvel_etat():
     #Grille vide, piles pleines (1 chat, 1 souris, TAILLE - 2 vides par couleur).
+    #On crée une liste avec un dictionnaire par couleur.
     grille = [[None] * TAILLE for i in range(TAILLE)]
     stock = [{"": TAILLE - 2, "CHAT": 1, "SOURIS": 1} for c in range(TAILLE)]
     return {"grille": grille, "stock": stock, "selection": None}
 
 
 def pixel_vers_case(x, y):
-    #Renvoie (i, j) de la case de la grille sous le pixel, ou None.
+    #Renvoie (i, j) de la case de la grille
     i = (y - Y_OFFSET) // TAILLE_CEL
     j = (x - X_OFFSET) // TAILLE_CEL
     if x >= X_OFFSET and y >= Y_OFFSET and i < TAILLE and j < TAILLE:
