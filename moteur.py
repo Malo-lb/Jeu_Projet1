@@ -19,6 +19,13 @@ def creer_partie(couleurs, contenus, vies):
         "vies": vies,
     }
 
+
+def position_valide(partie, ligne, colonne):
+    """Renvoie True si (ligne, colonne) est dans la grille."""
+    return (0 <= ligne < len(partie["couleurs"])
+            and 0 <= colonne < len(partie["couleurs"][0]))
+
+
 def compter(partie, animal, seulement_retournes):
     """Compte les cartes cachant cet animal (CHAT ou SOURIS).
     Si seulement_retournes vaut True, ne compte que les cartes retournées."""
