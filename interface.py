@@ -9,8 +9,8 @@ LARG = 900 #Largeur de la fenêtre
 HAUT = 700 #Hauteur de la fenêtre
 TAILLE = 10 #Nombre de lignes et de colonnes de la grille
 TAILLE_CEL = 50 #Taille d'une cellule en pixels
-X_OFFSET = 70 # décallage gauche - min 30 pour afficher les références
-Y_OFFSET = 50 # décallage droite - min 30
+X_OFFSET = 70 # décallage gauche
+Y_OFFSET = 50 # décallage droite
 #------------------------------
 
 #--Images----------------------
@@ -25,6 +25,9 @@ def case_to_pixel(i, j):
 
 def show_image(image_path, x, y):
     fltk.image(x, y, image_path, TAILLE_CEL, TAILLE_CEL, ancrage='nw')
+
+def background(couleur):
+    fltk.rectangle(0, 0, LARG, HAUT, couleur, couleur)
 
 def show_grid():
     for i in range(TAILLE):
@@ -41,13 +44,25 @@ def show_card_images():
                 show_image(CHAT, LARG - (2*TAILLE_CEL + X_OFFSET), Y_OFFSET + i*TAILLE_CEL)
                 show_image(SOURIS, LARG - (TAILLE_CEL + X_OFFSET), Y_OFFSET + i*TAILLE_CEL)
 
-def show_card_grid(couleur, i, j, carte=""):
+def show_delete_button():
+    fltk.rectangle(LARG - (3*TAILLE_CEL + X_OFFSET), Y_OFFSET + TAILLE * TAILLE_CEL, LARG - X_OFFSET, Y_OFFSET + (TAILLE + 1) * TAILLE_CEL, couleur="black", remplissage="silver", epaisseur=2)
+    fltk.texte(LARG - (1.5*TAILLE_CEL + X_OFFSET), Y_OFFSET + (TAILLE + 0.6) * TAILLE_CEL, "REMOVE", couleur="black", taille=20, ancrage='center')
+
+def show_interface_editeur():
+    background("gray")
+    show_grid()
+    show_card()
+    show_card_images()
+    show_delete_button()
+
+def show_case_vide(i, j):
+    x, y = case_to_pixel(i, j)
+    fltk.rectangle(x, y, x + TAILLE_CEL, y + TAILLE_CEL, couleur="black", remplissage="silver", epaisseur=2)
+
+def show_card_case(couleur, i, j, carte=""):
     x, y = case_to_pixel(i, j)
     fltk.rectangle(x, y, x + TAILLE_CEL, y + TAILLE_CEL, couleur="black", remplissage=couleur, epaisseur=2)
     if carte == "CHAT":
         show_image(CHAT, x, y)
     elif carte == "SOURIS":
         show_image(SOURIS, x, y)
-
-def background(couleur):
-    fltk.rectangle(0, 0, LARG, HAUT, couleur, couleur)

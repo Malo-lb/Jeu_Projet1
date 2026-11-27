@@ -9,10 +9,7 @@ if __name__ == "__main__":
     fltk.cree_fenetre(LARG, HAUT)
     #fltk.repere(50) # Affichage d'un repère
 
-    background("gray")
-    show_grid()
-    show_card()
-    show_card_images()
+    show_interface_editeur()
 
     etat = nouvel_etat()
 

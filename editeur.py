@@ -48,4 +48,4 @@ def clic_gauche(etat, x, y):
     if etat["grille"][i][j] is None and etat["stock"][c][type_carte] > 0:
         etat["grille"][i][j] = (c, type_carte)
         etat["stock"][c][type_carte] -= 1
-        show_card_grid(COULEURS[c], i, j, type_carte)
+        show_card_case(COULEURS[c], i, j, type_carte)
