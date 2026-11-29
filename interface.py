@@ -77,8 +77,8 @@ def show_grid_jeu(etat):
         for j in range(TAILLE):
             carte = etat["grille"][i][j]
             if not carte is None:
-                c, type_carte = carte
-                show_card_case(COULEURS[c], i, j, type_carte)
+                c = carte[0]
+                show_card_case(COULEURS[c], i, j, "")
 
 def show_interface_jeu(etat):
     background("gray")

@@ -25,9 +25,7 @@ if __name__ == "__main__":
         elif typeEv == "ClicGauche":
             clic_gauche(etat, fltk.abscisse(ev), fltk.ordonnee(ev))
         elif typeEv == "Touche":
-            if fltk.touche(ev) == "o":
-                print(etat)
-            elif fltk.touche(ev) == "s":
+            if fltk.touche(ev) == "s":
                 show_interface_jeu(etat)
             elif fltk.touche(ev) == "r":
                 etat = nouvel_etat()
