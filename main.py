@@ -24,6 +24,14 @@ if __name__ == "__main__":
             clic_droit(etat, fltk.abscisse(ev), fltk.ordonnee(ev))
         elif typeEv == "ClicGauche":
             clic_gauche(etat, fltk.abscisse(ev), fltk.ordonnee(ev))
+        elif typeEv == "Touche":
+            if fltk.touche(ev) == "o":
+                print(etat)
+            elif fltk.touche(ev) == "s":
+                show_interface_jeu(etat)
+            elif fltk.touche(ev) == "r":
+                etat = nouvel_etat()
+                show_interface_editeur()     
         fltk.mise_a_jour()
     
     fltk.attend_fermeture()

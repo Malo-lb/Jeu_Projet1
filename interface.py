@@ -5,8 +5,8 @@ COULEURS = ["red", "blue", "green", "yellow", "orange", "purple", "pink", "brown
 #------------------------------
 
 #--Constantes------------------
-LARG = 900 #Largeur de la fenêtre
-HAUT = 700 #Hauteur de la fenêtre
+LARG = 1000 #Largeur de la fenêtre
+HAUT = 800 #Hauteur de la fenêtre
 TAILLE = 10 #Nombre de lignes et de colonnes de la grille
 TAILLE_CEL = 50 #Taille d'une cellule en pixels
 X_OFFSET = 70 # décallage gauche
@@ -66,3 +66,17 @@ def show_card_case(couleur, i, j, carte=""):
         show_image(CHAT, x, y)
     elif carte == "SOURIS":
         show_image(SOURIS, x, y)
+
+def show_grid_jeu(etat):
+    for i in range(TAILLE):
+        for j in range(TAILLE):
+            carte = etat["grille"][i][j]
+            if not carte is None:
+                c, type_carte = carte
+                show_card_case(COULEURS[c], i, j, type_carte)
+
+def show_interface_jeu(etat):
+    background("gray")
+    show_grid_jeu(etat)
+    show_card()
+    show_card_images()
