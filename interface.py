@@ -48,12 +48,17 @@ def show_delete_button():
     fltk.rectangle(LARG - (3*TAILLE_CEL + X_OFFSET), Y_OFFSET + TAILLE * TAILLE_CEL, LARG - X_OFFSET, Y_OFFSET + (TAILLE + 1) * TAILLE_CEL, couleur="black", remplissage="silver", epaisseur=2)
     fltk.texte(LARG - (1.5*TAILLE_CEL + X_OFFSET), Y_OFFSET + (TAILLE + 0.6) * TAILLE_CEL, "REMOVE", couleur="black", taille=20, ancrage='center')
 
+def show_play_button():
+    fltk.rectangle(X_OFFSET, Y_OFFSET + (TAILLE + 1) * TAILLE_CEL, X_OFFSET + 2 * TAILLE_CEL, Y_OFFSET + (TAILLE + 2) * TAILLE_CEL, couleur="black", remplissage="silver", epaisseur=2)
+    fltk.texte(X_OFFSET + TAILLE_CEL, Y_OFFSET + (TAILLE + 1.6) * TAILLE_CEL, "PLAY", couleur="black", taille=20, ancrage='center')
+
 def show_interface_editeur():
     background("gray")
     show_grid()
     show_card()
     show_card_images()
     show_delete_button()
+    show_play_button()
 
 def show_case_vide(i, j):
     x, y = case_to_pixel(i, j)
