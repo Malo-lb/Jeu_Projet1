@@ -85,3 +85,10 @@ def show_interface_jeu(etat):
     show_grid_jeu(etat)
     show_card()
     show_card_images()
+
+def show_message(texte):
+    #Affiche un message (par exemple une règle du jeu non respectée) en bas de la fenêtre.
+    #On efface d'abord l'ancien message en redessinant le fond.
+    fltk.rectangle(0, HAUT - 100, LARG, HAUT - 40, couleur="gray", remplissage="gray")
+    if texte != "":
+        fltk.texte(LARG // 2, HAUT - 70, texte, couleur="red", taille=18, ancrage='center')

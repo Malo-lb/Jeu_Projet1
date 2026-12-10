@@ -1,7 +1,7 @@
 import fltk
 from interface import *
 from editeur import *
-
+from creation_defi import verifier_grille
 
 #---Programme principal--------------
 if __name__ == "__main__":
