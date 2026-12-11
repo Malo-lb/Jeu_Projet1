@@ -85,3 +85,21 @@ def retourner_carte(partie, ligne, colonne, annonce):
         return "correct"
     partie["vies"] -= 1
     return "erreur"
+
+def retourner_sans_annonce(partie, ligne, colonne):
+    """Le joueur 2 retourne une carte : chaque carte retournée coûte une vie.
+    Renvoie True si la carte a été retournée, False si le coup est impossible
+    (plus de vies, case sans carte ou carte déjà retournée)."""
+    if partie["vies"] <= 0:
+        return False
+    if not position_valide(partie, ligne, colonne):
+        return False
+    if partie["retournees"][ligne][colonne]:
+        return False
+    partie["retournees"][ligne][colonne] = True
+    partie["vies"] -= 1
+    return True
+
+def points(partie):
+    """1 point par chat ou souris retourné."""
+    return compter(partie, CHAT, True) + compter(partie, SOURIS, True)

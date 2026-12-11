@@ -13,6 +13,9 @@ X_OFFSET = 70 # décallage gauche
 Y_OFFSET = 50 # décallage droite
 #------------------------------
 
+NEUTRE = "X" # Valeur d'une case neutralisée dans la grille
+VIES_DEPART = 15 # Nombre d'essais du joueur 2
+
 #--Images----------------------
 CHAT = "images/chat.png"
 SOURIS = "images/souris.png"
@@ -48,6 +51,16 @@ def show_delete_button():
     fltk.rectangle(LARG - (3*TAILLE_CEL + X_OFFSET), Y_OFFSET + TAILLE * TAILLE_CEL, LARG - X_OFFSET, Y_OFFSET + (TAILLE + 1) * TAILLE_CEL, couleur="black", remplissage="silver", epaisseur=2)
     fltk.texte(LARG - (1.5*TAILLE_CEL + X_OFFSET), Y_OFFSET + (TAILLE + 0.6) * TAILLE_CEL, "REMOVE", couleur="black", taille=20, ancrage='center')
 
+def show_neutre_button():
+    #Bouton sous REMOVE pour choisir les cases neutralisées.
+    fltk.rectangle(LARG - (3*TAILLE_CEL + X_OFFSET), Y_OFFSET + (TAILLE + 1) * TAILLE_CEL, LARG - X_OFFSET, Y_OFFSET + (TAILLE + 2) * TAILLE_CEL, couleur="black", remplissage="silver", epaisseur=2)
+    fltk.texte(LARG - (1.5*TAILLE_CEL + X_OFFSET), Y_OFFSET + (TAILLE + 1.5) * TAILLE_CEL, "Sélectionner les cases\nà neutraliser", couleur="black", taille=10, ancrage='center')
+
+def show_case_neutre(i, j):
+    #Case neutralisée : carré noir dans l'éditeur.
+    x, y = case_to_pixel(i, j)
+    fltk.rectangle(x, y, x + TAILLE_CEL, y + TAILLE_CEL, couleur="black", remplissage="black", epaisseur=2)
+
 def show_play_button():
     fltk.rectangle(X_OFFSET, Y_OFFSET + (TAILLE + 1) * TAILLE_CEL, X_OFFSET + 2 * TAILLE_CEL, Y_OFFSET + (TAILLE + 2) * TAILLE_CEL, couleur="black", remplissage="silver", epaisseur=2)
     fltk.texte(X_OFFSET + TAILLE_CEL, Y_OFFSET + (TAILLE + 1.6) * TAILLE_CEL, "PLAY", couleur="black", taille=20, ancrage='center')
@@ -58,7 +71,9 @@ def show_interface_editeur():
     show_card()
     show_card_images()
     show_delete_button()
+    show_neutre_button()
     show_play_button()
+    show_tour_joueur1()
 
 def show_case_vide(i, j):
     x, y = case_to_pixel(i, j)
@@ -76,7 +91,7 @@ def show_grid_jeu(etat):
     for i in range(TAILLE):
         for j in range(TAILLE):
             carte = etat["grille"][i][j]
-            if not carte is None:
+            if carte is not None and carte != NEUTRE:
                 c = carte[0]
                 show_card_case(COULEURS[c], i, j, "")
 
@@ -92,3 +107,18 @@ def show_message(texte):
     fltk.rectangle(0, HAUT - 100, LARG, HAUT - 40, couleur="gray", remplissage="gray")
     if texte != "":
         fltk.texte(LARG // 2, HAUT - 70, texte, couleur="red", taille=18, ancrage='center')
+
+def show_tour_joueur1():
+    #Texte en haut à gauche pendant le placement.
+    fltk.texte(X_OFFSET, Y_OFFSET // 2, "Tour joueur 1", couleur="black", taille=18, ancrage='w')
+
+def show_tour_joueur2():
+    #Texte en haut à gauche pendant le jeu (même endroit que Tour joueur 1).
+    fltk.texte(X_OFFSET, Y_OFFSET // 2, "Tour joueur 2", couleur="black", taille=18, ancrage='w')
+
+def show_vies_points(vies, points):
+    #Vies et points en bas à gauche, à la place du bouton PLAY.
+    #On efface d'abord les anciens chiffres en redessinant le fond.
+    fltk.rectangle(X_OFFSET, Y_OFFSET + (TAILLE + 1) * TAILLE_CEL, X_OFFSET + 5 * TAILLE_CEL, Y_OFFSET + (TAILLE + 3) * TAILLE_CEL, couleur="gray", remplissage="gray")
+    fltk.texte(X_OFFSET, Y_OFFSET + (TAILLE + 1.5) * TAILLE_CEL, "Vies : " + str(vies), couleur="black", taille=18, ancrage='w')
+    fltk.texte(X_OFFSET, Y_OFFSET + (TAILLE + 2.5) * TAILLE_CEL, "Points : " + str(points), couleur="black", taille=18, ancrage='w')
